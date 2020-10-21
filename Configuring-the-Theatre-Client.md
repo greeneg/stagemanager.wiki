@@ -3,7 +3,7 @@ The Theatre client is configured using a JSON file. This JSON file on unix-like 
 Several entries are used by the Theatre client to modify it's behaviour. These items are listed below:
 
 | Key | Optional | Section | Description | Type | UNIX Default | Win32 Default |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- | ------------------------------------------------------------------------------------------ | --- | --- | --- |
 | cfgDirectory | Yes | main | This sets where the configuration for StageManager and its components are stored | path | `/etc/stagemgr` | `C:\StageMgr\cfg\` |
 | logDirectory | Yes | main | Where the components of StageManager should save their log files | path | `/var/log/stagemgr` | `C:\StageMgr\logs\` |
 | runDirectory | Yes | main | The working directory for StageManager components | path | `/var/lib/stagemgr` | `C:\StageMgr\run\` |
