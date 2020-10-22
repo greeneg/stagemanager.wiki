@@ -1,0 +1,1 @@
+A **PlayBook** is a collection of **Acts** that contain **Methods** for configuring a device in a specific way.
