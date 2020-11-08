@@ -66,4 +66,25 @@ The `metadata.json` file contains various bits of metadata about the **PlayBook*
 }
 ```
 
-The keys of the `metadata.json5` are discussed [here](http://github.com/greeneg/stagemanager/wiki/Metadata-Definition).
+The keys of the `metadata.json5` are discussed [here](Metadata-Definition).
+
+## Acts
+
+This sub-folder contains all of the **Acts** that drive the changes to a system. All **Acts** use a lite DSL that is layered on top of normal Perl code. This means that any valid Perl code can be used in **Acts**, however, various **Methods** that make up the DSL simply the process of configuring a host and are designed for idempotence to ensure that the **Performance** only changes what needs changed, and nothing more to match the desired state of a system.
+
+### main.act - The default Act of a PlayBook
+
+All **PlayBooks** have a **main.act** that serves as the primary driver for all changes that are to occur during a **Performance**.
+
+## Attributes - The Variable Settings That can be Overrided During a Performance
+
+In well written **PlayBooks**, **Attributes** drive many of the settings that **Acts** and **Methods** apply to a system during a **Performance**. These are divided into the following classes:
+
+* Default: The settings that are applied if nothing is overriden
+* Local: Settings that are overridden by local values are applied. These values are set in the `$STGMGR_PREFIX/cfg/local_attributes.json5` file.
+* Global: Settings that are overridden by the settings stored in the external **Director** server.
+
+When creating the **PlayBook**, **Default** **Attributes** should be stored under the `Attributes/default` directory, and should be stored in the `attributes.json5` file as valid JSON5 syntax.
+
+## Files
+
