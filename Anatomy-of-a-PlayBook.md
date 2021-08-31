@@ -56,7 +56,7 @@ The `metadata.json` file contains various bits of metadata about the **PlayBook*
   //     }
   //   }
   // }
-  "Dependences: null,
+  "Dependences": null,
   "SupportedPlatforms": [
     "Linux"
   ],
