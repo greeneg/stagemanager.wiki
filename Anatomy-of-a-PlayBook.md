@@ -110,4 +110,6 @@ Normally, tests are written for the **default** scope, where no overrides are va
 
 Unlike other aspects of **StageManager**, for now, tests are written in Ruby, and use the Inspec tool for validating systems for **Performance** success.
 
+All tests should be organized numerically, so that the test run will organize them in order of desired execution, with `00-default.rb` as the first test that would normally be run.
+
 See [here](https://docs.chef.io/inspec/) for more information about Inspec.
