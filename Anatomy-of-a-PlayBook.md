@@ -24,6 +24,8 @@ What each thing in a typical **PlayBook** is is documented in the next section.
 
 Like any other type of software, **PlayBooks** should ship with a license file that explains the terms and conditions for using or modifying it. Most publicly available **PlayBooks** should be licensed under permissive open-source licenses to allow their wide use by other adopters of the StageManager configuration management system. Generally, either the Artistic, BSD (two clause), or Apache Public License version 2 should be used. This file should contain the complete text of the license, and should be the official text from the original drafters of the license.
 
+Any proprietary **Playbooks** should not ship a license file, and should state their license as **Proprietary** in the metadata.json5.
+
 ## README.md
 
 This file, along with an optional `Docs` directory that houses other markdown files should detail your **PlayBook's** use and any attributes that can be modified to configure the behaviour of the **Performance**. These should be written in GitHub-styled Markdown.
@@ -70,17 +72,19 @@ The keys of the `metadata.json5` are discussed [here](Metadata-Definition).
 
 ## Acts
 
-This sub-folder contains all of the **Acts** that drive the changes to a system. All **Acts** use a lite DSL that is layered on top of normal Perl code. This means that any valid Perl code can be used in **Acts**, however, various **Methods** that make up the DSL simply the process of configuring a host and are designed for idempotence to ensure that the **Performance** only changes what needs changed, and nothing more to match the desired state of a system.
+This sub-folder contains all of the **Acts** that drive the changes to a system. All **Acts** use a light-weight DSL that is layered on top of normal Perl code. This means that any valid Perl code can be used in **Acts**, however, various **Methods** that make up the DSL simplify the process of configuring a host and are designed for idempotence to ensure that the **Performance** only changes what needs changed, and nothing more to match the desired state of a system.
+
+See the [DSL](domain-specific-language) reference for more information about how to write **Acts**.
 
 ### main.act - The default Act of a PlayBook
 
 All **PlayBooks** have a **main.act** that serves as the primary driver for all changes that are to occur during a **Performance**.
 
-## Attributes - The Variable Settings That can be Overrided During a Performance
+## Attributes - The Variable Settings That can Override Lower Scope Settings During a Performance
 
 In well written **PlayBooks**, **Attributes** drive many of the settings that **Acts** and **Methods** apply to a system during a **Performance**. These are divided into the following classes:
 
-* Default: The settings that are applied if nothing is overriden
+* Default: The settings that are applied if no overrides are supplied
 * Local: Settings that are overridden by local values are applied. These values are set in the `$STGMGR_PREFIX/cfg/local_attributes.json5` file.
 * Global: Settings that are overridden by the settings stored in the external **Director** server.
 
@@ -88,3 +92,22 @@ When creating the **PlayBook**, **Default** **Attributes** should be stored unde
 
 ## Files
 
+This folder contains any files that would normally be dropped into place via the `File` resource. These files are versioned on the **Wardrobe** server for retrieval during a **Performance** to ensure no one has tampered with the files tree between runs. This can be plain text, archives, or even binary executables. There is a maximum file size limit which is defined in the **Wardrobe** server's configuration.
+
+It is recommended that files above 100MB be stored externally in traditional web servers, or block storage systems like S3 or Ceph.
+
+## Templates
+
+This directory contains the template files used by the **Playbook** for files that are mutated to create configuration or text files that are installed by the **Playbook**.
+
+All template files must be in Template Toolkit format. See [here](http://www.template-toolkit.org/) for information on how to write Template Toolkit files.
+
+## Tests
+
+The `Tests` directory contains the various tests for the **Playbook**. They are organized based off the scope level that they are designed to test.
+
+Normally, tests are written for the **default** scope, where no overrides are validated for testing.
+
+Unlike other aspects of **StageManager**, for now, tests are written in Ruby, and use the Inspec tool for validating systems for **Performance** success.
+
+See [here](https://docs.chef.io/inspec/) for more information about Inspec.
